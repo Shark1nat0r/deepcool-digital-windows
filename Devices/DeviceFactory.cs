@@ -6,6 +6,9 @@ public static class DeviceFactory
 {
     public const int VendorId = 13875;
 
+    // Writes block the UI thread, so an unresponsive device has to fail faster than HidSharp's 3 s default
+    public const int WriteTimeoutMilliseconds = 1000;
+
     // AK400 DIGITAL, AK620 DIGITAL, AK500 DIGITAL, AK500S DIGITAL
     private static readonly int[] AkSeriesProductIds = [1, 2, 3, 4];
 

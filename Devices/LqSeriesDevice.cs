@@ -30,6 +30,7 @@ public class LqSeriesDevice : IDisplayDevice
         {
             throw new Exception("Failed to open LQ Series device");
         }
+        _stream.WriteTimeout = DeviceFactory.WriteTimeoutMilliseconds;
 
         _displayData[0] = ReportId;
         Header.CopyTo(_displayData, 1);
