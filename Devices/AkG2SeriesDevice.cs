@@ -29,6 +29,7 @@ public class AkG2SeriesDevice : IDisplayDevice
         {
             throw new Exception("Failed to open AK G2 Series device");
         }
+        _stream.WriteTimeout = DeviceFactory.WriteTimeoutMilliseconds;
 
         _displayData[0] = ReportId;
         Header.CopyTo(_displayData, 1);

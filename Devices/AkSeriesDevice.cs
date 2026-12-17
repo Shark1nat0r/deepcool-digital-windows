@@ -36,11 +36,22 @@ public class AkSeriesDevice : IDisplayDevice
         {
             throw new Exception("Failed to open AK Series device");
         }
+        _stream.WriteTimeout = DeviceFactory.WriteTimeoutMilliseconds;
 
         var initData = new byte[64];
         initData[0] = ReportId;
         initData[1] = InitCommand;
-        _stream.Write(initData);
+
+        try
+        {
+            _stream.Write(initData);
+        }
+        catch
+        {
+            // The caller never gets an instance to dispose, so release the handle here
+            _stream.Dispose();
+            throw;
+        }
     }
 
     public void SetDisplayMode(DisplayMode mode)

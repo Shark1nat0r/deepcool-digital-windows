@@ -26,6 +26,7 @@ public class AgSeriesDevice : IDisplayDevice
         {
             throw new Exception("Failed to open AG Series device");
         }
+        _stream.WriteTimeout = DeviceFactory.WriteTimeoutMilliseconds;
 
         _displayData[0] = ReportId;
         _currentMode = DisplayMode.CpuTemperature;
